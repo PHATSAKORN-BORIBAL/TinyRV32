@@ -1,0 +1,18 @@
+// 16-word pattern image for tb_memory.sv (word i = 0xA5A50000 + i * 0x101).
+// Comments and blank lines are allowed by $readmemh.
+a5a50000 // word 0 (byte address 0x00)
+a5a50101 // word 1 (byte address 0x04)
+a5a50202 // word 2 (byte address 0x08)
+a5a50303 // word 3 (byte address 0x0c)
+a5a50404 // word 4 (byte address 0x10)
+a5a50505 // word 5 (byte address 0x14)
+a5a50606 // word 6 (byte address 0x18)
+a5a50707 // word 7 (byte address 0x1c)
+a5a50808 // word 8 (byte address 0x20)
+a5a50909 // word 9 (byte address 0x24)
+a5a50a0a // word 10 (byte address 0x28)
+a5a50b0b // word 11 (byte address 0x2c)
+a5a50c0c // word 12 (byte address 0x30)
+a5a50d0d // word 13 (byte address 0x34)
+a5a50e0e // word 14 (byte address 0x38)
+a5a50f0f // word 15 (byte address 0x3c)

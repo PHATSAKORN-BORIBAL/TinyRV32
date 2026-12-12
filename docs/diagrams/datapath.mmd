@@ -1,0 +1,31 @@
+flowchart LR
+  classDef mem fill:#e8eefc,stroke:#3b5bdb,color:#111
+  classDef logic fill:#fff4e0,stroke:#d9822b,color:#111
+  classDef ctl fill:#eaf7ea,stroke:#2f9e44,color:#111
+
+  PC["program_counter<br/>pc, pc+4, pc+imm"]:::logic
+  IMEM["instruction_memory<br/>ROM 256 x 32"]:::mem
+  DEC["decoder<br/>rs1, rs2, rd"]:::ctl
+  IMM["immediate_generator<br/>I / S / B / J"]:::logic
+  RF["register_file<br/>32 x 32, x0 = 0"]:::mem
+  MUXB{{"B mux<br/>rs2 or imm"}}:::logic
+  ALU["alu<br/>ADD SUB AND OR XOR SLT"]:::logic
+  DMEM["data_memory<br/>RAM 256 x 32"]:::mem
+  WB{{"writeback<br/>ALU / MEM / PC+4"}}:::logic
+
+  PC -- pc --> IMEM
+  IMEM -- instr --> DEC
+  IMEM -- instr --> IMM
+  DEC -- rs1 / rs2 --> RF
+  RF -- rs1_data --> ALU
+  RF -- rs2_data --> MUXB
+  IMM -- imm --> MUXB
+  MUXB -- operand B --> ALU
+  ALU -- address --> DMEM
+  RF -. "rs2_data (SW data)" .-> DMEM
+  ALU -- result --> WB
+  DMEM -- rdata --> WB
+  WB -- wb_data --> RF
+  IMM -. "imm (branch / JAL offset)" .-> PC
+  ALU -. "zero (branch compare)" .-> PC
+  PC -. "pc+4 (JAL link)" .-> WB

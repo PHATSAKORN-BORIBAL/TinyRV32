@@ -1,0 +1,21 @@
+flowchart LR
+  classDef ctl fill:#eaf7ea,stroke:#2f9e44,color:#111
+  classDef trap fill:#fdeaea,stroke:#c92a2a,color:#111
+  classDef logic fill:#fff4e0,stroke:#d9822b,color:#111
+  classDef mem fill:#e8eefc,stroke:#3b5bdb,color:#111
+
+  DEC["decoder<br/>insn id + illegal"]:::ctl
+  CU["control_unit"]:::ctl
+  SIG["reg_write, alu_src_imm, alu_op,<br/>imm_sel, mem_read, mem_write,<br/>wb_sel, branch_eq, branch_ne, jump"]:::ctl
+  BR["branch decision (cpu_top)<br/>take_target = jump | beq & zero | bne & !zero"]:::logic
+  DMEM["data_memory<br/>misaligned / out_of_range"]:::mem
+  TRAP["trap logic (cpu_top)<br/>cause_now, commit, trap_now"]:::trap
+  OUT["commit = 1: write register, update PC<br/>commit = 0: no state change, halted set,<br/>trap_cause recorded, PC frozen"]:::trap
+
+  DEC -- insn --> CU
+  CU --> SIG
+  SIG --> BR
+  BR -- "take_target, target[1]" --> TRAP
+  DEC -- illegal --> TRAP
+  DMEM -- "fault flags" --> TRAP
+  TRAP --> OUT
